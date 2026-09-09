@@ -1,12 +1,41 @@
-# React + Vite
+## Travel Booking Platform
+A web-based travel booking application focused on hotels in Lagos and surrounding areas. Users can browse hotels, view availability, make bookings, manage wishlists, and handle account-related flows.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+*Tech stack: MERN / Node.js + TypeScript
 
-Currently, two official plugins are available:
+## My Contributions
+I owned the backend for the User Authentication & Registration System and the Wishlist module.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. User Authentication & Registration System
+End-to-end auth flow covering:
 
-## Expanding the ESLint configuration
+Registration — input validation, duplicate handling, error responses
+Login — credential verification and session/JWT management
+Forgot Password — token generation, expiry logic, and secure reset endpoint
+Email Service Integration — transactional emails for account verification, password reset, and notifications
+Google Sign-In (OAuth 2.0) — setup, handler, and token management
+2. Wishlist Backend
+CRUD endpoints for saving and managing preferred hotels
+User-scoped queries (users only access their own data)
+Linked to hotel listing data model for full detail retrieval
+Project Structure
+src/
+├── auth/                 # registration, login, forgot-password, oauth routes & controllers
+│   └── email/            # email service setup and templates
+├── wishlist/             # wishlist routes, controller, and data layer
+└── ...
+## Setup (Backend)
+Bash
+Copy
+cp .env.example .env
+npm install
+npm run dev
+Required environment variables:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Variable	Description
+JWT_SECRET	Secret key for signing tokens
+GOOGLE_CLIENT_ID	Google OAuth client ID
+GOOGLE_CLIENT_SECRET	Google OAuth client secret
+EMAIL_*	Email provider credentials
+## Notes
+This was a group academic project. The frontend and other backend modules (hotels, bookings, payments) were handled by other team members.
